@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Actualizar Categoría #{{ categoria.id }}</h3>
+<form method="POST" action="{% url 'realizar_actualizacion_categoria' categoria.id %}">
+  {% csrf_token %}
+  
+  <div class="mb-3">
+    <label>Nombre de la Categoría</label>
+    <input class="form-control" name="nombre_categoria" value="{{ categoria.nombre_categoria }}" required>
+  </div>
+
+  <div class="mb-3">
+    <label>Descripción</label>
+    <textarea class="form-control" name="descripcion_categoria" rows="3">{{ categoria.descripcion_categoria|default_if_none:'' }}</textarea>
+  </div>
+  
+  <button class="btn btn-success" type="submit">Guardar Cambios</button>
+  <a class="btn btn-secondary" href="{% url 'ver_categorias' %}">Cancelar</a>
+</form>
+{% endblock %}

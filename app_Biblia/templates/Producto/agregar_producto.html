@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Agregar Producto</h3>
+<form method="POST">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label>Nombre del Producto</label>
+    <input class="form-control" name="nombre_producto" placeholder="Ej: Biblia RVR 1960" required>
+  </div>
+  <div class="mb-3">
+    <label>Descripción del Producto</label>
+    <textarea class="form-control" name="descripcion_producto" rows="3"></textarea>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label>Precio Unitario</label>
+      <input class="form-control" name="precio_unitario" type="number" step="0.01" value="0.00" required>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label>Stock Actual</label>
+      <input class="form-control" name="stock_actual" type="number" value="0" required>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label>Categoría</label>
+      <select class="form-control" name="categoria" required>
+        <option value="">-- Seleccionar --</option>
+        {% for c in categorias %}
+          <option value="{{ c.id }}">{{ c.nombre_categoria }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-6 mb-3">
+      <label>Proveedor</label>
+      <select class="form-control" name="proveedor" required>
+        <option value="">-- Seleccionar --</option>
+        {% for p in proveedores %}
+          <option value="{{ p.id }}">{{ p.nombre_proveedor }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <button class="btn btn-primary" type="submit">Agregar Producto</button>
+</form>
+{% endblock %}

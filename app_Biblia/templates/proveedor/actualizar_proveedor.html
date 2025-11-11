@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Actualizar Proveedor #{{ proveedor.id }}</h3>
+<form method="POST" action="{% url 'realizar_actualizacion_proveedor' proveedor.id %}">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label>Nombre del Proveedor</label>
+    <input class="form-control" name="nombre_proveedor" value="{{ proveedor.nombre_proveedor }}" required>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label>Persona de Contacto</label>
+      <input class="form-control" name="persona_contacto" value="{{ proveedor.persona_contacto|default_if_none:'' }}">
+    </div>
+    <div class="col-md-6 mb-3">
+      <label>Teléfono de Contacto</label>
+      <input class="form-control" name="telefono_contacto" value="{{ proveedor.telefono_contacto|default_if_none:'' }}">
+    </div>
+  </div>
+  <div class="mb-3">
+    <label>Email de Contacto</label>
+    <input class="form-control" name="email_contacto" type="email" value="{{ proveedor.email_contacto|default_if_none:'' }}">
+  </div>
+  <div class="mb-3">
+    <label>Dirección</label>
+    <input class="form-control" name="direccion_proveedor" value="{{ proveedor.direccion_proveedor|default_if_none:'' }}">
+  </div>
+  <button class="btn btn-success" type="submit">Guardar Cambios</button>
+  <a class="btn btn-secondary" href="{% url 'ver_proveedores' %}">Cancelar</a>
+</form>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Agregar Categoría</h3>
+<form method="POST">
+  {% csrf_token %}
+  
+  <div class="mb-3">
+    <label>Nombre de la Categoría</label>
+    <input class="form-control" name="nombre_categoria" placeholder="Ej: Biblias de Estudio" required>
+  </div>
+
+  <div class="mb-3">
+    <label>Descripción</label>
+    <textarea class="form-control" name="descripcion_categoria" rows="3" placeholder="Descripción breve"></textarea>
+  </div>
+  
+  <button class="btn btn-primary" type="submit">Agregar Categoría</button>
+</form>
+{% endblock %}

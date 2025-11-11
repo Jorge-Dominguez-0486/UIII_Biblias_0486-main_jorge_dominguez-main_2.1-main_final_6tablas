@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Borrar Producto</h3>
+<p>¿Desea eliminar el producto <strong>{{ producto.nombre_producto }}</strong>?</p>
+<p class="text-danger"><small>Advertencia: Esto podría borrar también los detalles de pedidos asociados.</small></p>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger" type="submit">Eliminar</button>
+  <a class="btn btn-secondary" href="{% url 'ver_productos' %}">Cancelar</a>
+</form>
+{% endblock %}
